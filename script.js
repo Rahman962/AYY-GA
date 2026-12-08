@@ -3,5 +3,5 @@ function toggleMenu() {
 }
 
 function startOvning() {
-    alert("Välkommen till AYY-HP! Här startar din övning.");
+    window.location.href = "snabbprov.php";
 }

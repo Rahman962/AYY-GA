@@ -12,6 +12,9 @@ if ($namn != "" && file_exists("resultat.txt")) {
         }
     }
 }
+
+$snabb = array_values(array_filter($forsok, fn($d) => $d[2] == "Snabbprov"));
+$efter = array_values(array_filter($forsok, fn($d) => $d[2] == "Efterprov"));
 ?>
 <!DOCTYPE html>
 <html lang="sv">
@@ -21,7 +24,6 @@ if ($namn != "" && file_exists("resultat.txt")) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resultat – AYY-HP</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="enkel.css">
     <script src="script.js" defer></script>
 </head>
 
@@ -46,7 +48,7 @@ if ($namn != "" && file_exists("resultat.txt")) {
     <section class="page-intro">
         <div class="page-intro-content">
             <h1 class="page-title">Resultat</h1>
-            <p class="page-text">Se om du har blivit bättre sedan första försöket.</p>
+            <p class="page-text">Se om du har blivit bättre mellan snabbprovet och efterprovet.</p>
         </div>
     </section>
 
@@ -57,20 +59,37 @@ if ($namn != "" && file_exists("resultat.txt")) {
                 <p>Du måste <a href="login.php">logga in</a> för att se dina resultat.</p>
 
             <?php elseif (count($forsok) == 0): ?>
-                <p>Inga försök sparade än, <?= htmlspecialchars($namn) ?>. Gör en övning först!</p>
+                <p>Inga försök sparade än, <?= htmlspecialchars($namn) ?>. Börja med <a href="snabbprov.php">snabbprovet</a>!</p>
 
             <?php else: ?>
-                <?php foreach (["Suffix", "Synonymer"] as $ovning): ?>
-                    <?php
-                    $lista = array_values(array_filter($forsok, fn($d) => $d[2] == $ovning));
-                    if (count($lista) < 2) continue;
-                    $forsta = $lista[0][3];
-                    $senaste = $lista[count($lista) - 1][3];
-                    ?>
-                    <p><strong><?= $ovning ?>:</strong> första försöket <?= $forsta ?> rätt, senaste <?= $senaste ?> rätt
-                        (skillnad: <?= $senaste - $forsta ?>)</p>
-                <?php endforeach; ?>
 
+                <?php if (count($snabb) > 0 && count($efter) > 0): ?>
+                    <?php
+                    $a = (int) $snabb[0][3];
+                    $b = (int) $efter[count($efter) - 1][3];
+                    $diff = $b - $a;
+                    ?>
+                    <h2>Snabbprov mot efterprov</h2>
+                    <p>Snabbprov (första försöket): <strong><?= $a ?> av <?= $snabb[0][4] ?></strong></p>
+                    <p>Efterprov (senaste försöket): <strong><?= $b ?> av <?= $efter[count($efter) - 1][4] ?></strong></p>
+                    <p>
+                        <strong>
+                            <?php if ($diff > 0): ?>
+                                Du har förbättrats med <?= $diff ?> rätt!
+                            <?php elseif ($diff < 0): ?>
+                                Du fick <?= abs($diff) ?> färre rätt än i snabbprovet.
+                            <?php else: ?>
+                                Samma resultat som i snabbprovet.
+                            <?php endif; ?>
+                        </strong>
+                    </p>
+                <?php elseif (count($snabb) == 0): ?>
+                    <p>Gör <a href="snabbprov.php">snabbprovet</a> först för att kunna jämföra.</p>
+                <?php else: ?>
+                    <p>Gör <a href="efterprov.php">efterprovet</a> efter övningarna för att se om du har blivit bättre.</p>
+                <?php endif; ?>
+
+                <h2>Alla försök</h2>
                 <table>
                     <tr>
                         <th>Datum</th>

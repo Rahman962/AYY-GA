@@ -30,45 +30,68 @@
     <section class="hero">
         <div class="hero-content">
             <h1 class="hero-title">Bygg ett starkare ordförråd.<br>Öva inför högskoleprovet.</h1>
-            <p class="hero-text">Gör en övning, få tips om t.ex. prefix och suffix, och prova igen för att se om det blivit bättre.</p>
+            <p class="hero-text">Gör ett snabbprov, öva på prefix, suffix och synonymer, och gör sedan ett efterprov för att se om det blivit bättre.</p>
             <div class="hero-actions">
-                <button class="btn btn-primary" onclick="startOvning()">Starta övning</button>
+                <button class="btn btn-primary" onclick="startOvning()">Starta snabbprov</button>
                 <a class="btn btn-outline" href="tips.html">Se tips</a>
             </div>
         </div>
     </section>
 
     <nav class="category-nav">
-        <a class="category-link active" href="index.html">Alla övningar</a>
-        <a class="category-link" href="prefix.html">Prefix</a>
+        <a class="category-link active" href="index.html">Alla</a>
+        <a class="category-link" href="snabbprov.php">Snabbprov</a>
+        <a class="category-link" href="prefix.php">Prefix</a>
         <a class="category-link" href="suffix.php">Suffix</a>
         <a class="category-link" href="synonymer.php">Synonymer</a>
+        <a class="category-link" href="efterprov.php">Efterprov</a>
     </nav>
 
     <main>
-        <section class="exercise-section">
-            <h2 class="section-title">Snabba övningar</h2>
+        <section>
+            <h2 class="section-title">Övningar och prov</h2>
 
             <div class="exercise-grid">
                 <article class="exercise-card">
+                    <h3>Snabbprov</h3>
+                    <p>Gör det först. 10 ord på HP-nivå visar var du ligger just nu.</p>
+                    <span class="exercise-meta">10 frågor · ca 5 min · tips efter varje fråga</span>
+                    <a class="btn btn-primary" href="snabbprov.php">Starta</a>
+                </article>
+
+                <article class="exercise-card">
                     <h3>Prefix</h3>
                     <p>Träna på hur förstavelser som "o-", "för-" och "miss-" ändrar ett ords betydelse.</p>
-                    <span class="exercise-meta">12 frågor · ca 6 min · tips vid fel svar</span>
-                    <a class="btn btn-primary" href="prefix.html">Öva nu</a>
+                    <span class="exercise-meta">5 frågor · ca 3 min · tips före och efter</span>
+                    <a class="btn btn-primary" href="prefix.php">Starta</a>
                 </article>
 
                 <article class="exercise-card">
                     <h3>Suffix</h3>
                     <p>Träna på ändelser som "-het", "-lig" och "-bar" och hur de styr ordklass.</p>
-                    <span class="exercise-meta">12 frågor · ca 6 min · tips vid fel svar</span>
-                    <a class="btn btn-primary" href="suffix.php">Öva nu</a>
+                    <span class="exercise-meta">5 frågor · ca 3 min · tips före och efter</span>
+                    <a class="btn btn-primary" href="suffix.php">Starta</a>
                 </article>
 
                 <article class="exercise-card">
                     <h3>Synonymer</h3>
                     <p>Träna på ord med samma eller liknande betydelse som ofta förekommer på HP.</p>
-                    <span class="exercise-meta">4 frågor · ca 2 min · rätt svar visas efter rättning</span>
-                    <a class="btn btn-primary" href="synonymer.php">Öva nu</a>
+                    <span class="exercise-meta">5 frågor · ca 3 min · tips före och efter</span>
+                    <a class="btn btn-primary" href="synonymer.php">Starta</a>
+                </article>
+
+                <article class="exercise-card">
+                    <h3>Efterprov</h3>
+                    <p>Gör det sist. 10 nya ord, lika svåra som i snabbprovet, för att se om du blivit bättre.</p>
+                    <span class="exercise-meta">10 frågor · ca 5 min · tips efter varje fråga</span>
+                    <a class="btn btn-primary" href="efterprov.php">Starta</a>
+                </article>
+
+                <article class="exercise-card">
+                    <h3>Tips &amp; knep</h3>
+                    <p>Snabba regler om prefix, suffix och ordstammar som hjälper dig när du fastnar.</p>
+                    <span class="exercise-meta">6 tips · ca 2 min</span>
+                    <a class="btn btn-primary" href="tips.html">Läs tips</a>
                 </article>
             </div>
         </section>
@@ -77,12 +100,10 @@
             <div class="about-content">
                 <h2 class="section-title">Om AYY-HP</h2>
                 <p>AYY-HP är ett träningsverktyg för dig som vill bygga ett starkare ordförråd inför
-                    högskoleprovets ORD-del. Du gör korta övningar, får konkreta tips när du svarar fel –
-                    till exempel om hur prefix och suffix hänger ihop med ett ords betydelse – och kan sedan
-                    prova samma övning igen.</p>
-                <p>Logga in med ditt namn så sparas varje försök, och du kan jämföra ett tidigare resultat
-                    med ditt senaste. Inga hela provpass och inga videos – bara korta,
-                    fokuserade övningar.</p>
+                    högskoleprovets ORD-del. Du gör ett snabbprov, tränar med korta övningar, får tips efter
+                    varje fråga och gör till sist ett efterprov.</p>
+                <p>Logga in med ditt namn så sparas varje försök, och du kan jämföra snabbprovet med
+                    efterprovet under Resultat.</p>
                 <a class="btn btn-outline" href="resultat.php">Se dina resultat</a>
             </div>
         </section>
@@ -92,7 +113,7 @@
         <div class="footer-banner">
             <div>
                 <h3>Håll koll på din utveckling.</h3>
-                <p>Se dina sparade resultat och jämför övning för övning.</p>
+                <p>Se dina sparade resultat och jämför snabbprov och efterprov.</p>
             </div>
             <a class="btn btn-primary" href="resultat.php">Se resultat</a>
         </div>

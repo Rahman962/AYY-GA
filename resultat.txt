@@ -1,2 +1,5 @@
 yaman;2026-11-24 11:56;Synonymer;2;4
 yaman;2026-11-24 11:56;Synonymer;2;4
+prutt;2026-12-01 12:41;Snabbprov;10;10
+prutt;2026-12-08 11:29;Synonymer;2;5
+prutt;2026-12-08 11:43;Prefix;4;5
